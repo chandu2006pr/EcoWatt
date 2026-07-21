@@ -1,0 +1,34 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Contact Messages — EcoWatt{% endblock %}
+{% block page_heading %}Contact Messages{% endblock %}
+
+{% block admin_content %}
+<div class="glass-card p-4">
+  {% for m in messages %}
+  <div class="py-3" style="border-bottom: 1px solid var(--c-border);">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <span class="fw-semibold">{{ m.name }}</span>
+        <span class="text-secondary small ms-2">{{ m.email }}</span>
+        {% if not m.is_read %}<span class="badge badge-alert-warning rounded-pill px-2 py-1 ms-2">Unread</span>{% endif %}
+      </div>
+      <div class="d-flex gap-2">
+        {% if not m.is_read %}
+        <form method="POST" action="{{ url_for('admin_mark_read', msg_id=m.id) }}">
+          <button class="btn btn-sm btn-outline-light rounded-pill px-3">Mark Read</button>
+        </form>
+        {% endif %}
+        <form method="POST" action="{{ url_for('admin_delete_message', msg_id=m.id) }}" onsubmit="return confirm('Delete this message?');">
+          <button class="btn btn-sm btn-outline-danger rounded-pill px-3"><i class="bi bi-trash"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fw-semibold mt-2">{{ m.subject }}</div>
+    <p class="text-secondary small mb-0">{{ m.message }}</p>
+    <small class="text-secondary">{{ m.created_at }}</small>
+  </div>
+  {% else %}
+  <p class="text-secondary text-center py-4 mb-0">No contact messages yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

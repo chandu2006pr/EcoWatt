@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Energy Saving Tips — EcoWatt{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Energy Saving Tips</h1>
+    <p class="page-subtitle mb-0">Personalized recommendations based on your consumption and connected devices.</p>
+  </div>
+
+  <div class="row g-4">
+    {% for tip in tips %}
+    <div class="col-md-6">
+      <div class="glass-card p-4 h-100">
+        <div class="d-flex gap-3">
+          <div class="stat-icon flex-shrink-0"><i class="bi bi-lightbulb"></i></div>
+          <p class="mb-0">{{ tip }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="glass-card p-4 mt-4">
+    <h6 class="fw-bold mb-3"><i class="bi bi-award accent me-2"></i>General Best Practices</h6>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-check-circle-fill accent mt-1"></i><span class="small">Unplug devices on standby — phantom load adds up over a month.</span></div>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-check-circle-fill accent mt-1"></i><span class="small">Run high-draw appliances during off-peak hours when possible.</span></div>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-check-circle-fill accent mt-1"></i><span class="small">Set your thermostat 1-2 degrees closer to ambient temperature.</span></div>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-check-circle-fill accent mt-1"></i><span class="small">Replace remaining incandescent bulbs — LEDs use ~75% less power.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — EcoWatt{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <h1 class="page-title">Welcome back, {{ current_user.full_name.split(' ')[0] }}</h1>
+      <p class="page-subtitle mb-0">Here's what's happening with your energy today.</p>
+    </div>
+    <span class="badge badge-status-online rounded-pill px-3 py-2"><span class="status-dot online me-1"></span>Live Tracking</span>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="stat-icon"><i class="bi bi-lightning-charge"></i></div>
+        </div>
+        <div class="stat-value">{{ daily_kwh }} <small class="fs-6 text-secondary">kWh</small></div>
+        <div class="stat-label">Today's Usage</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="stat-icon"><i class="bi bi-calendar-week"></i></div>
+        </div>
+        <div class="stat-value">{{ weekly_kwh }} <small class="fs-6 text-secondary">kWh</small></div>
+        <div class="stat-label">Weekly Consumption</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="stat-icon"><i class="bi bi-cash-coin"></i></div>
+        </div>
+        <div class="stat-value">${{ monthly_cost }}</div>
+        <div class="stat-label">Monthly Cost Estimate</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="stat-icon"><i class="bi bi-tree"></i></div>
+        </div>
+        <div class="stat-value">{{ carbon_footprint_kg }} <small class="fs-6 text-secondary">kg</small></div>
+        <div class="stat-label">Carbon Footprint (CO₂)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <div class="glass-card chart-card h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">14-Day Consumption Trend</h6>
+          <span class="text-secondary small">kWh per day</span>
+        </div>
+        <canvas id="usageChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="glass-card p-4 h-100 d-flex flex-column">
+        <h6 class="fw-bold mb-3">Monthly Goal Progress</h6>
+        <div class="progress-ring-wrap flex-grow-1">
+          <canvas id="goalRing" width="180" height="180"></canvas>
+        </div>
+        <div class="text-center">
+          <div class="fw-bold fs-5">{{ monthly_kwh }} / {{ goal }} kWh</div>
+          <small class="text-secondary">{{ energy_saved_kwh }} kWh under target</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-lg-7">
+      <div class="glass-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Connected Devices</h6>
+          <a href="{{ url_for('devices') }}" class="small accent">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        {% for device in devices[:5] %}
+        <div class="device-row" data-device-row="{{ device.id }}">
+          <div class="d-flex align-items-center gap-3">
+            <div class="device-icon"><i class="bi bi-hdd-network"></i></div>
+            <div>
+              <div class="fw-semibold">{{ device.device_name }}</div>
+              <small class="text-secondary"><span class="status-dot {{ device.status }} me-1"></span><span class="status-label">{{ device.status|capitalize }}</span> · {{ device.power_watts|int }}W</small>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-outline-light rounded-pill px-3" data-device-toggle="{{ device.id }}">
+            {{ 'Turn Off' if device.status == 'online' else 'Turn On' }}
+          </button>
+        </div>
+        {% else %}
+        <p class="text-secondary mb-0">No devices connected yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="glass-card p-4 h-100">
+        <h6 class="fw-bold mb-3"><i class="bi bi-lightbulb accent me-2"></i>Personalized Tips</h6>
+        {% for tip in tips %}
+        <div class="tip-card">
+          <i class="bi bi-check-circle-fill tip-icon"></i>
+          <span class="small">{{ tip }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const usageCtx = document.getElementById('usageChart');
+  new Chart(usageCtx, {
+    type: 'line',
+    data: {
+      labels: {{ chart_labels|tojson }},
+      datasets: [{
+        label: 'kWh',
+        data: {{ chart_values|tojson }},
+        borderColor: '#00E5FF',
+        backgroundColor: ecowattLineGradient(usageCtx.getContext('2d'), 'rgba(0,229,255,0.3)', 'rgba(0,229,255,0)'),
+        fill: true,
+        tension: 0.4,
+        pointRadius: 3,
+        pointBackgroundColor: '#00E5FF',
+        borderWidth: 2.5,
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(248,250,252,0.06)' } }
+      },
+      responsive: true,
+      maintainAspectRatio: true,
+    }
+  });
+
+  const goalCtx = document.getElementById('goalRing');
+  const progressPct = Math.min({{ progress_pct }}, 100);
+  new Chart(goalCtx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [progressPct, 100 - progressPct],
+        backgroundColor: ['#00C853', 'rgba(255,255,255,0.06)'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      cutout: '78%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      responsive: false,
+    }
+  });
+</script>
+{% endblock %}

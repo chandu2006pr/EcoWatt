@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Device Monitoring — EcoWatt{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <h1 class="page-title">Device Monitoring</h1>
+      <p class="page-subtitle mb-0">{{ devices|length }} devices connected to your account.</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for device in devices %}
+    <div class="col-md-6 col-lg-4">
+      <div class="glass-card p-4" data-device-row="{{ device.id }}">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="device-icon"><i class="bi bi-hdd-network"></i></div>
+          <span class="badge {{ 'badge-status-online' if device.status == 'online' else 'badge-status-offline' }} rounded-pill px-3 py-2">
+            <span class="status-dot {{ device.status }} me-1"></span><span class="status-label">{{ device.status|capitalize }}</span>
+          </span>
+        </div>
+        <h6 class="fw-bold mb-1">{{ device.device_name }}</h6>
+        <p class="text-secondary small mb-3">{{ device.device_type }} · {{ device.power_watts|int }}W draw</p>
+        <button class="btn btn-outline-light btn-sm rounded-pill w-100" data-device-toggle="{{ device.id }}">
+          {{ 'Turn Off' if device.status == 'online' else 'Turn On' }}
+        </button>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+      <div class="glass-card p-5 text-center">
+        <i class="bi bi-hdd-network fs-1 accent mb-3 d-block"></i>
+        <p class="text-secondary mb-0">No devices connected yet.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

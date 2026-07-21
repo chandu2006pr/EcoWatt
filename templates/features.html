@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Features — EcoWatt{% endblock %}
+
+{% block content %}
+<section class="section-tight">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">Platform</span>
+      <h1 class="section-title mt-2">A complete energy management toolkit</h1>
+      <p class="section-subtitle mx-auto mt-3">Every feature is built around one goal: turning raw consumption data into decisions you can act on today.</p>
+    </div>
+
+    <div class="row g-4">
+      {% set features = [
+        ('bi-speedometer2', 'Live Usage Dashboard', 'Daily, weekly, and monthly consumption at a glance with animated interactive cards.'),
+        ('bi-graph-up', 'Deep Analytics', 'Historical trend charts, peak/lowest day detection, and weekly aggregation views.'),
+        ('bi-calculator', 'Bill Predictor', 'Linear trend forecasting projects your next 30 days of cost from real usage history.'),
+        ('bi-hdd-network', 'Device Monitoring', 'Per-device power draw, online/offline status, and one-click remote toggling.'),
+        ('bi-file-earmark-arrow-down', 'Report Generation', 'Generate and export monthly summaries in a click, stored for later reference.'),
+        ('bi-lightbulb', 'Energy Saving Tips', 'Rules-based recommendations generated from your actual device and usage data.'),
+        ('bi-flag', 'Goal Tracking', 'Set a monthly kWh target and track real-time progress with visual indicators.'),
+        ('bi-tree', 'Carbon Footprint', 'Automatic CO2 estimate based on your consumption and grid emission factors.'),
+        ('bi-bell', 'Smart Alerts', 'Threshold-based notifications when usage patterns shift unexpectedly.'),
+      ] %}
+      {% for icon, title, desc in features %}
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi {{ icon }}"></i></div>
+          <h5 class="fw-bold mb-2">{{ title }}</h5>
+          <p class="text-secondary mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="glass-card p-5 fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h3 class="fw-bold mb-2">For administrators</h3>
+          <p class="text-secondary mb-0">A dedicated admin console with user management, fleet-wide device oversight, energy analytics across all accounts, report management, and a full alert system — access-controlled and separate from the user experience.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="{{ url_for('signup') }}" class="btn btn-gradient rounded-pill px-4">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

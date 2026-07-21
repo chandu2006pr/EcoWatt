@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}About — EcoWatt{% endblock %}
+
+{% block content %}
+<section class="section-tight">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">Our Story</span>
+      <h1 class="section-title mt-2">Built to make energy data useful</h1>
+      <p class="section-subtitle mx-auto mt-3">EcoWatt started as a simple question: why is it so hard to know where your electricity actually goes?</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6 fade-up">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon mb-3"><i class="bi bi-bullseye"></i></div>
+          <h5 class="fw-bold mb-2">Our Mission</h5>
+          <p class="text-secondary mb-0">Give every household and small business the same level of energy visibility that large utilities have — without the complexity or the price tag.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <div class="glass-card p-4 h-100">
+          <div class="feature-icon mb-3"><i class="bi bi-eye"></i></div>
+          <h5 class="fw-bold mb-2">Our Vision</h5>
+          <p class="text-secondary mb-0">A world where reducing energy waste is a five-minute decision, not a research project — informed by clear, real data.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 col-6 fade-up">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="2023">0</span></div>
+          <div class="counter-label">Founded</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-up">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="12480">0</span>+</div>
+          <div class="counter-label">Active Households</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-up">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="18">0</span>%</div>
+          <div class="counter-label">Avg. Bill Reduction</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-up">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="99.9" data-decimals="1">0</span>%</div>
+          <div class="counter-label">Platform Uptime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight cta-section">
+  <div class="container text-center fade-up">
+    <h2 class="section-title mb-3">Join thousands taking control of their energy</h2>
+    <a href="{{ url_for('signup') }}" class="btn btn-gradient btn-lg rounded-pill px-5">Get Started Free</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}System Settings — EcoWatt{% endblock %}
+{% block page_heading %}System Settings{% endblock %}
+
+{% block admin_content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="glass-card p-4">
+      <h6 class="fw-bold mb-3">Platform Configuration</h6>
+      <form method="POST" action="{{ url_for('admin_settings') }}">
+        <div class="mb-3">
+          <label class="form-label">Electricity Rate ($/kWh)</label>
+          <input type="number" step="0.01" class="form-control" value="0.14">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Default Monthly Goal (kWh)</label>
+          <input type="number" class="form-control" value="300">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Carbon Emission Factor (kg CO₂/kWh)</label>
+          <input type="number" step="0.001" class="form-control" value="0.417">
+        </div>
+        <button type="submit" class="btn btn-gradient rounded-pill px-4">Save Settings</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="glass-card p-4">
+      <h6 class="fw-bold mb-3">Security</h6>
+      <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--c-border);">
+        <span class="small">Password hashing algorithm</span>
+        <span class="badge badge-role-user rounded-pill px-3 py-1">scrypt</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--c-border);">
+        <span class="small">Session-based authentication</span>
+        <span class="badge badge-status-online rounded-pill px-3 py-1">Enabled</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2">
+        <span class="small">Role-based access control</span>
+        <span class="badge badge-status-online rounded-pill px-3 py-1">Enabled</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

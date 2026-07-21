@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block title %}EcoWatt — Smart Energy Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-badge"><i class="bi bi-stars"></i> Smart Energy Management, Reimagined</span>
+        <h1 class="hero-title">Take control of your <span class="accent">energy future.</span></h1>
+        <p class="hero-subtitle">EcoWatt turns raw electricity data into clear decisions — real-time monitoring, predictive billing, and AI-style recommendations that actually cut your costs.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{{ url_for('signup') }}" class="btn btn-gradient btn-lg rounded-pill px-4">Get Started Free <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="{{ url_for('features') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">Explore Features</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-mockup glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold">Live Consumption</span>
+              <span class="badge badge-status-online rounded-pill px-3 py-2"><span class="status-dot online me-1"></span>Live</span>
+            </div>
+            <div class="stat-value mb-1">11.4 <small class="fs-6 text-secondary">kWh today</small></div>
+            <div class="stat-trend down mb-3"><i class="bi bi-arrow-down"></i> 8.2% vs yesterday</div>
+            <canvas id="heroChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="{{ stats.users if stats.users > 0 else 12480 }}">0</span>+</div>
+          <div class="counter-label">Registered Users</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="{{ stats.devices if stats.devices > 0 else 34210 }}">0</span>+</div>
+          <div class="counter-label">Devices Connected</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="{{ stats.energy_saved }}">0</span> kWh</div>
+          <div class="counter-label">Energy Saved</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="counter-card">
+          <div class="counter-value"><span data-count-to="{{ stats.efficiency }}">0</span>%</div>
+          <div class="counter-label">System Efficiency</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">Capabilities</span>
+      <h2 class="section-title mt-2">Everything you need to master your energy usage</h2>
+      <p class="section-subtitle mx-auto mt-3">From real-time device monitoring to predictive billing, EcoWatt gives you the full picture.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5 class="fw-bold mb-2">Real-Time Analytics</h5>
+          <p class="text-secondary mb-0">Track consumption by the minute with interactive charts that reveal exactly where your energy goes.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-cpu"></i></div>
+          <h5 class="fw-bold mb-2">Device Monitoring</h5>
+          <p class="text-secondary mb-0">See every connected device's status and draw at a glance, and toggle power remotely.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-cash-coin"></i></div>
+          <h5 class="fw-bold mb-2">Bill Prediction</h5>
+          <p class="text-secondary mb-0">A trend-based forecasting engine projects next month's bill before it arrives.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-lightbulb"></i></div>
+          <h5 class="fw-bold mb-2">Smart Recommendations</h5>
+          <p class="text-secondary mb-0">Personalized, rules-based tips generated from your actual usage patterns — not generic advice.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <h5 class="fw-bold mb-2">Secure by Design</h5>
+          <p class="text-secondary mb-0">Passwords hashed with scrypt, role-based access control, and session-based authentication throughout.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-file-earmark-bar-graph"></i></div>
+          <h5 class="fw-bold mb-2">Exportable Reports</h5>
+          <p class="text-secondary mb-0">Generate and download monthly summaries whenever you need a record.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up">
+        <span class="section-eyebrow">Why EcoWatt</span>
+        <h2 class="section-title mt-2 mb-4">Built for people who want answers, not just numbers</h2>
+        <div class="d-flex gap-3 mb-3">
+          <div class="stat-icon flex-shrink-0"><i class="bi bi-check-lg"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Clarity over clutter</h6>
+            <p class="text-secondary mb-0">Every chart answers a specific question — no vanity metrics.</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3">
+          <div class="stat-icon flex-shrink-0"><i class="bi bi-check-lg"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Goals that actually track</h6>
+            <p class="text-secondary mb-0">Set a monthly kWh target and watch progress update in real time.</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3">
+          <div class="stat-icon flex-shrink-0"><i class="bi bi-check-lg"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Privacy-respecting by default</h6>
+            <p class="text-secondary mb-0">Admins manage accounts — they never see your plaintext password. Ever.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <div class="glass-card p-4">
+          <h6 class="fw-bold mb-3"><i class="bi bi-globe-americas accent me-2"></i>Energy-Saving Awareness</h6>
+          <p class="text-secondary">The average household wastes 15-20% of its electricity on standby power and unoptimized schedules. EcoWatt's device-level monitoring surfaces that waste so you can act on it — not just read about it.</p>
+          <div class="progress mb-2" style="height: 8px; background: rgba(255,255,255,0.06);">
+            <div class="progress-bar" style="width: 82%; background: linear-gradient(90deg, var(--c-primary), var(--c-secondary));"></div>
+          </div>
+          <small class="text-secondary">82% of EcoWatt users reduce consumption within 60 days</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">Testimonials</span>
+      <h2 class="section-title mt-2">Trusted by households and teams</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="testimonial-stars mb-3">★★★★★</div>
+          <p class="text-secondary mb-4">"Cut our monthly bill by 22% in the first two months just by following the recommendations."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testimonial-avatar">JM</div>
+            <div><div class="fw-semibold">James Miller</div><small class="text-secondary">Homeowner</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="testimonial-stars mb-3">★★★★★</div>
+          <p class="text-secondary mb-4">"The bill predictor is scary accurate. No more surprise invoices at the end of the month."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testimonial-avatar">AK</div>
+            <div><div class="fw-semibold">Anita Kapoor</div><small class="text-secondary">Property Manager</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="testimonial-stars mb-3">★★★★★</div>
+          <p class="text-secondary mb-4">"Finally a dashboard that doesn't feel like a spreadsheet. Genuinely nice to use daily."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="testimonial-avatar">DL</div>
+            <div><div class="fw-semibold">David Lin</div><small class="text-secondary">Small Business Owner</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section section-tight">
+  <div class="container text-center fade-up">
+    <h2 class="section-title mb-3">Ready to see where your energy actually goes?</h2>
+    <p class="section-subtitle mx-auto mb-4">Create a free account in under a minute — no credit card required.</p>
+    <a href="{{ url_for('signup') }}" class="btn btn-gradient btn-lg rounded-pill px-5">Start Monitoring Free</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const heroCtx = document.getElementById('heroChart');
+  if (heroCtx) {
+    new Chart(heroCtx, {
+      type: 'line',
+      data: {
+        labels: ['6am', '9am', '12pm', '3pm', '6pm', '9pm'],
+        datasets: [{
+          data: [3.2, 5.1, 6.4, 7.8, 9.6, 8.1],
+          borderColor: '#00C853',
+          backgroundColor: ecowattLineGradient(heroCtx.getContext('2d'), 'rgba(0,200,83,0.35)', 'rgba(0,200,83,0)'),
+          fill: true,
+          tension: 0.4,
+          pointRadius: 0,
+          borderWidth: 2.5,
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { x: { display: false }, y: { display: false } },
+        responsive: true,
+        maintainAspectRatio: false,
+      }
+    });
+  }
+</script>
+{% endblock %}

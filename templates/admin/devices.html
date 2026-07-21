@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Device Management — EcoWatt{% endblock %}
+{% block page_heading %}Device Management{% endblock %}
+
+{% block admin_content %}
+<div class="glass-card p-4">
+  <div class="table-responsive">
+    <table class="table table-dark-glass mb-0">
+      <thead>
+        <tr><th>Device</th><th>Type</th><th>Owner</th><th>Power</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for d in devices %}
+        <tr>
+          <td class="fw-semibold">{{ d.device_name }}</td>
+          <td class="text-secondary">{{ d.device_type }}</td>
+          <td class="text-secondary">{{ d.full_name }} <span class="d-block small">{{ d.email }}</span></td>
+          <td>{{ d.power_watts|int }}W</td>
+          <td><span class="badge {{ 'badge-status-online' if d.status == 'online' else 'badge-status-offline' }} rounded-pill px-3 py-1"><span class="status-dot {{ d.status }} me-1"></span>{{ d.status|capitalize }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-secondary py-4">No devices registered.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

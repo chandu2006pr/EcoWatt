@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Bill Predictor — EcoWatt{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Electricity Bill Predictor</h1>
+    <p class="page-subtitle mb-0">A linear trend forecast projected from your last 30 days of usage.</p>
+  </div>
+
+  {% if predicted_kwh is none %}
+  <div class="glass-card p-5 text-center">
+    <i class="bi bi-hourglass-split fs-1 accent mb-3 d-block"></i>
+    <h5 class="fw-bold">Not enough history yet</h5>
+    <p class="text-secondary mb-0">We need at least 7 days of usage data to generate a reliable forecast. Check back soon.</p>
+  </div>
+  {% else %}
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="glass-card p-4 text-center">
+        <div class="stat-icon mx-auto mb-3"><i class="bi bi-cash-stack"></i></div>
+        <div class="stat-value fs-1">${{ predicted_cost }}</div>
+        <div class="stat-label mb-3">Projected Next 30 Days</div>
+        <div class="d-flex justify-content-center gap-2">
+          <span class="badge {% if trend == 'rising' %}badge-alert-warning{% elif trend == 'falling' %}badge-role-user{% else %}badge-alert-info{% endif %} rounded-pill px-3 py-2">
+            <i class="bi bi-{{ 'graph-up-arrow' if trend == 'rising' else 'graph-down-arrow' if trend == 'falling' else 'dash' }} me-1"></i>
+            Trend: {{ trend|capitalize }}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="glass-card p-4 h-100">
+        <h6 class="fw-bold mb-3">Forecast Breakdown</h6>
+        <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--c-border);">
+          <span class="text-secondary">Projected Consumption</span>
+          <span class="fw-semibold">{{ predicted_kwh }} kWh</span>
+        </div>
+        <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--c-border);">
+          <span class="text-secondary">Rate Applied</span>
+          <span class="fw-semibold">${{ rate_per_kwh }} / kWh</span>
+        </div>
+        <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--c-border);">
+          <span class="text-secondary">Historical Days Analyzed</span>
+          <span class="fw-semibold">{{ history_count }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">Method</span>
+          <span class="fw-semibold">Linear regression on daily trend</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Reports Management — EcoWatt{% endblock %}
+{% block page_heading %}Reports Management{% endblock %}
+
+{% block admin_content %}
+<div class="glass-card p-4">
+  <div class="table-responsive">
+    <table class="table table-dark-glass mb-0">
+      <thead>
+        <tr><th>Report</th><th>Type</th><th>User</th><th>Generated</th></tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td class="fw-semibold">{{ r.report_name }}</td>
+          <td><span class="badge badge-alert-info rounded-pill px-3 py-1">{{ r.report_type }}</span></td>
+          <td class="text-secondary">{{ r.full_name }} <span class="d-block small">{{ r.email }}</span></td>
+          <td class="text-secondary">{{ r.generated_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-secondary py-4">No reports generated across the platform yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "auth_base.html" %}
+{% block title %}Sign Up — EcoWatt{% endblock %}
+
+{% block auth_content %}
+<h4 class="fw-bold mb-1">Create your account</h4>
+<p class="text-secondary mb-4">Start monitoring your energy usage in minutes.</p>
+
+<form method="POST" action="{{ url_for('signup') }}">
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-control" name="full_name" placeholder="Jane Doe" required autofocus>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email Address</label>
+    <input type="email" class="form-control" name="email" placeholder="you@example.com" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" class="form-control" name="password" placeholder="At least 8 characters" required minlength="8">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Confirm Password</label>
+    <input type="password" class="form-control" name="confirm_password" placeholder="Repeat password" required minlength="8">
+  </div>
+  <button type="submit" class="btn btn-gradient w-100 rounded-pill py-2 mt-2">Create Account</button>
+</form>
+
+<div class="text-center mt-4">
+  <p class="text-secondary mb-0">Already have an account? <a href="{{ url_for('login') }}" class="accent fw-semibold">Login</a></p>
+</div>
+{% endblock %}
